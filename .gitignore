@@ -1,0 +1,12 @@
+# Ignorar ambiente virtual
+.venv/
+__pycache__/
+*.pyc
+
+# Arquivos temporários
+*.log
+*.tmp
+.DS_Store
+
+# Resultados gerados
+*.json

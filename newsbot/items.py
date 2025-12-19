@@ -5,8 +5,9 @@
 
 import scrapy
 
+class ArticleItem(scrapy.Item):
+    url = scrapy.Field()
+    title = scrapy.Field()
+    author = scrapy.Field()
+    text = scrapy.Field()
 
-class NewsbotItem(scrapy.Item):
-    # define the fields for your item here like:
-    # name = scrapy.Field()
-    pass

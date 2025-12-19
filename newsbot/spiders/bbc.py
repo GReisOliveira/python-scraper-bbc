@@ -1,6 +1,8 @@
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
+from ..items import ArticleItem
 import scrapy
+import re
 
 class BbcSpider(scrapy.Spider):
     name = "bbc"
@@ -15,7 +17,7 @@ class BbcSpider(scrapy.Spider):
             url = urljoin(response.url, href)
 
             # aceitar só páginas da seção /news
-            if not url.startswith("https://www.bbc.com/news"):
+            if "/news/" not in url:
                 continue
             # pular vídeos e páginas live
             if "/av/" in url or "/live/" in url:
@@ -60,9 +62,10 @@ class BbcSpider(scrapy.Spider):
         paragraphs = [p.get_text(" ", strip=True) for p in soup.find_all(["p", "h2", "li"])]
         text = "\n".join([t for t in paragraphs if t])
 
-        yield {
-            "url": response.url,
-            "title": (title or "").strip(),
-            "author": (author or "").strip(),
-            "text": text.strip(),
-        }
+        item = ArticleItem()
+        item["url"] = response.url
+        item["title"] = (title or "").strip()
+        item["author"] = (author or "").strip()
+        item["text"] = text.strip()
+
+        yield item

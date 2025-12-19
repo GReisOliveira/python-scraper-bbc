@@ -67,9 +67,17 @@ DOWNLOAD_DELAY = 1
 
 # Configure item pipelines
 # See https://docs.scrapy.org/en/latest/topics/item-pipeline.html
-#ITEM_PIPELINES = {
-#    "newsbot.pipelines.NewsbotPipeline": 300,
-#}
+ITEM_PIPELINES = {
+    "newsbot.pipelines.PostgresPipeline": 300,
+}
+
+POSTGRES_HOST = "localhost"
+POSTGRES_DB = "newsdb"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "123Mudar!@"
+POSTGRES_PORT = 5432
+
+
 
 # Enable and configure the AutoThrottle extension (disabled by default)
 # See https://docs.scrapy.org/en/latest/topics/autothrottle.html

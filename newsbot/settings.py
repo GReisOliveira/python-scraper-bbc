@@ -7,6 +7,17 @@
 #     https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
 #     https://docs.scrapy.org/en/latest/topics/spider-middleware.html
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+POSTGRES_HOST = os.getenv("PGHOST")
+POSTGRES_DB = os.getenv("PGDATABASE")
+POSTGRES_USER = os.getenv("PGUSER")
+POSTGRES_PASSWORD = os.getenv("PGPASSWORD")
+POSTGRES_PORT = int(os.getenv("PGPORT", "5432"))
+
 BOT_NAME = "newsbot"
 
 SPIDER_MODULES = ["newsbot.spiders"]
@@ -71,11 +82,7 @@ ITEM_PIPELINES = {
     "newsbot.pipelines.PostgresPipeline": 300,
 }
 
-POSTGRES_HOST = "localhost"
-POSTGRES_DB = "newsdb"
-POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "123Mudar!@"
-POSTGRES_PORT = 5432
+
 
 
 

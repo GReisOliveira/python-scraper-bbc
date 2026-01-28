@@ -4,7 +4,7 @@ Projeto em Python que realiza **web scraping de notícias da BBC** utilizando **
 
 ---
 
-## 🧩 Visão Geral
+##  Visão Geral
 
 Este projeto é dividido em duas partes principais:
 
@@ -16,7 +16,7 @@ Este projeto é dividido em duas partes principais:
 
 ---
 
-## 🕷️ Scrapy – Coleta de Dados
+##  Scrapy – Coleta de Dados
 
 O crawler realiza scraping de páginas públicas e estruturadas da BBC e extrai:
 
@@ -28,11 +28,11 @@ O crawler realiza scraping de páginas públicas e estruturadas da BBC e extrai:
 
 Os dados são persistidos automaticamente no banco PostgreSQL através de um **pipeline**.
 
-📌 Sempre que o crawler for executado novamente, novos dados podem ser coletados conforme o conteúdo disponível no site.
+ Sempre que o crawler for executado novamente, novos dados podem ser coletados conforme o conteúdo disponível no site.
 
 ---
 
-## 🗄️ Banco de Dados
+##  Banco de Dados
 
 - **Banco:** PostgreSQL  
 - **Tabela:** `articles`
@@ -47,10 +47,21 @@ Campos principais:
 
 ---
 
-## 🌐 API – Flask
+##  API – Flask
 
 A API permite consultar os dados armazenados no banco.
 
-### Endpoint disponível
+---
 
-#### 🔍 Buscar artigos
+## Executando e Utilizando o Projeto
+
+1. Crie e ative um ambiente virtual
+2. Instale as dependências do projeto
+3. Execute o crawler com Scrapy para coletar os dados
+4. Inicie a API Flask
+
+Após iniciar o servidor Flask, a API ficará disponível localmente.
+
+Para buscar artigos no banco de dados, acesse no navegador ou em uma ferramenta de requisições HTTP:
+
+http://127.0.0.1:5000/search?q=bbc

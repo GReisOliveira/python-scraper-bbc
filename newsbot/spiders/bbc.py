@@ -19,10 +19,10 @@ class BbcSpider(scrapy.Spider):
             if url in seen:
                 continue
 
-            # artigo típico: /news/articles/xxxxxx ou /news/slug-12345678
+            
             is_article = ("/news/articles/" in url) or re.search(r"/news/[^/]+-\d+$", url)
 
-            # ignorar páginas de tópicos (ex: /news/topics/...)
+            
             if "/news/topics/" in url:
                 continue
 
@@ -31,28 +31,28 @@ class BbcSpider(scrapy.Spider):
 
             seen.add(url)
 
-            # TEM que estar dentro do for
+            
             yield response.follow(url, callback=self.parse_article)
 
-            # parar após 20 links
+            
             if len(seen) >= 20:
                 break
 
     def parse_article(self, response):
-        # 1) título
+        
         title = (
             response.css("h1::text").get()
             or response.css("meta[property='og:title']::attr(content)").get()
             or response.css("title::text").get()
         )
 
-        # 2) autor
+        
         author = (
             response.css("[data-testid='byline-name']::text").get()
             or response.css("meta[name='byl']::attr(content)").get()
         )
 
-        # 3) corpo (HTML -> texto)
+        
         html_blocks = response.css(
             "article, main, .ssrcss-uf6wea-RichTextComponentWrapper"
         ).getall()
